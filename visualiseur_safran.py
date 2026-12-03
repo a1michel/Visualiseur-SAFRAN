@@ -1,4 +1,3 @@
-from pathlib import Path
 import re
 import tkinter as tk
 from tkinter import filedialog
@@ -14,31 +13,21 @@ from dash.dependencies import Input, Output, State
 # CONFIGURATION
 # ============================================================
 
-FICHIER_PAR_DEFAUT = Path(
-    r"C:\Users\a1michel\OneDrive - Université du Québec à Chicoutimi\Documents\Scripts Office\trier donnees safran.xlsm"
-)
 ONGLET = "data (zero)"
 
-if FICHIER_PAR_DEFAUT.is_file():
-    FICHIER = str(FICHIER_PAR_DEFAUT)
-else:
-    fenetre = tk.Tk()
-    fenetre.withdraw()
+fenetre = tk.Tk()
+fenetre.withdraw()
 
-    try:
-        FICHIER = filedialog.askopenfilename(
-            title="Sélectionner le fichier de données SAFRAN",
-            filetypes=[
-                ("Fichiers Excel", "*.xlsx *.xlsm")
-            ]
-        )
-    finally:
-        fenetre.destroy()
+try:
+    FICHIER = filedialog.askopenfilename(
+        title="Sélectionner le fichier de données SAFRAN",
+        filetypes=[("Fichiers Excel", "*.xlsx *.xlsm")]
+    )
+finally:
+    fenetre.destroy()
 
-    if not FICHIER:
-        raise FileNotFoundError(
-            f"Fichier de données introuvable : {FICHIER_PAR_DEFAUT}"
-        )
+if not FICHIER:
+    raise FileNotFoundError("Aucun fichier de données SAFRAN sélectionné.")
 
 # ============================================================
 # CHARGEMENT DES DONNEES
