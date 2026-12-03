@@ -67,9 +67,11 @@ if errorlevel 1 (
 
 echo.
 echo Demarrage du visualiseur...
-echo Ouvrez ensuite http://127.0.0.1:8050 dans votre navigateur.
+echo Le navigateur s'ouvrira lorsque le visualiseur sera pret.
 echo Pour arreter le serveur, appuyez sur Ctrl+C.
 echo.
+
+start "" /b powershell.exe -NoProfile -WindowStyle Hidden -Command "$deadline = (Get-Date).AddMinutes(5); do { $client = New-Object System.Net.Sockets.TcpClient; try { $client.Connect('127.0.0.1', 8050); $client.Close(); Start-Process 'http://127.0.0.1:8050'; exit } catch { $client.Close(); Start-Sleep -Milliseconds 500 } } while ((Get-Date) -lt $deadline)"
 
 ".venv\Scripts\python.exe" visualiseur_safran.py
 
